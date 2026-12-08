@@ -250,6 +250,63 @@
 
         .skills dd { margin: 0; }
 
+        .subhead {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--faint);
+            margin: 8px 0 6px;
+        }
+
+        .group + .subhead { margin-top: 28px; }
+
+        .note { color: var(--faint); font-size: 0.8rem; margin: -10px 0 18px; }
+
+        /* Publication: 대표 그림(왼쪽) + 내용(오른쪽) */
+        .pub {
+            display: grid;
+            grid-template-columns: 200px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .subhead + .pub { padding-top: 6px; }
+
+        .pub-thumb {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--accent-soft);
+            overflow: hidden;
+        }
+
+        /* 그림이 없을 때 보이는 학회 이름 */
+        .pub-thumb::before {
+            content: attr(data-label);
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .pub-thumb img {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #fff;
+        }
+
         footer {
             color: var(--faint);
             font-size: 0.8rem;
@@ -278,6 +335,8 @@
             .toc { display: none; }
 
             .group { grid-template-columns: 1fr; gap: 8px; }
+
+            .pub { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
         }
     </style>
 </head>
@@ -292,7 +351,7 @@
                 <h1>Jung Hoon Sung</h1>
                 <p class="name-ko">성정훈</p>
                 <p class="role">Postdoctoral Researcher</p>
-                <p class="affil">Dept. of Computer Engineering<br>Dankook University</p>
+                <p class="affil">Barrier-Free ICT Center<br>Dankook University</p>
             </div>
         </div>
 
@@ -308,6 +367,7 @@
             <a href="#patents">Patents</a>
             <a href="#research">Research</a>
             <a href="#background">Education &amp; Experience</a>
+            <a href="#teaching">Teaching</a>
             <a href="#awards">Awards</a>
             <a href="#skills">Skills</a>
         </nav>
@@ -318,61 +378,84 @@
 
         <section id="about" class="about">
             <p class="eyebrow">About</p>
-            <p class="lead">수어 번역(SLT)과 모션 생성 등 딥러닝 기술을 활용해 사람과 컴퓨터가 더 자연스럽게 소통하는 시스템을 연구하고 있습니다.</p>
-            <p>단국대학교 컴퓨터공학과에서 박사후연구원으로 연구하고 있으며, 영국 University of Birmingham에서 6개월간 방문 연구원으로 연구했습니다.</p>
+            <p class="lead">생성 모델과 멀티모달 학습을 바탕으로 수어 인식·생성과 사람의 모션 생성을 연구하고 있습니다.</p>
+            <p>단국대학교 Barrier-Free ICT Center에서 박사후연구원으로 있으며, 같은 대학에서 컴퓨터공학 박사학위를 받았습니다. 박사과정 중 영국 University of Birmingham에서 6개월간 방문 연구원으로 연구했습니다.</p>
             <ul class="tags">
-                <li>Sign Language Translation</li>
                 <li>Motion Generation</li>
-                <li>Diffusion Models</li>
-                <li>Hand-Object Interaction</li>
-                <li>Human-Computer Interaction</li>
+                <li>Generative Models</li>
+                <li>Multimodal Learning</li>
+                <li>Sign Language Recognition &amp; Generation</li>
             </ul>
         </section>
 
         <!--
             ▼ 논문 추가 방법 ▼
-            <div class="entry"> ... </div> 블록을 복사해서 붙여넣고 내용을 바꾸세요.
-            - 본인 이름은 <span class="me">J. H. Sung</span> 으로 감싸면 강조됩니다.
-            - 내용을 채운 뒤에는 class="entry placeholder" 에서 " placeholder" 를 지우세요.
+            <div class="pub"> ... </div> 블록을 복사해서 붙여넣고 내용을 바꾸세요.
+            - 대표 그림: image/pub/ 폴더에 그림 파일을 넣고 <img src="image/pub/파일이름.png"> 로 지정하세요.
+              파일이 없으면 data-label 에 적힌 학회 이름이 대신 표시됩니다. (가로:세로 = 16:10 권장)
+            - 본인 이름은 <span class="me">JungHoon Sung</span> 으로 감싸면 강조됩니다.
         -->
         <section id="publications">
             <h2>Publications</h2>
+            <p class="note">* equal contribution</p>
 
-            <div class="group">
-                <div class="group-label">International<br>Conference</div>
+            <p class="subhead">Under Review</p>
+            <div class="pub">
+                <div class="pub-thumb" data-label="AAAI 2027"><img src="image/pub/sign-diffusion.png" alt="" loading="lazy" onerror="this.remove()"></div>
                 <div>
-                    <div class="entry placeholder">
-                        <p class="entry-title">Context-aware Gloss-wise Autoregressive Diffusion for Continuous Sign Language Motion Generation</p>
-                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A</p>
-                        <p class="entry-meta">Conference 2025 · <a href="#">paper</a><a href="#">project</a></p>
-                    </div>
-                    <div class="entry placeholder">
-                        <p class="entry-title">WristHOI: A Dual Wrist-mounted Contact-aware Hand-Object Interaction Dataset</p>
-                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A</p>
-                        <p class="entry-meta">Conference 2025 · <a href="#">paper</a><a href="#">dataset</a></p>
-                    </div>
+                    <p class="entry-title">Context-Aware Autoregressive Diffusion for Gloss-Wise Sign Language Production</p>
+                    <p class="entry-meta">Submitted to AAAI 2027</p>
+                </div>
+            </div>
+            <div class="pub">
+                <div class="pub-thumb" data-label="WACV 2027"><img src="image/pub/wristhoi.png" alt="" loading="lazy" onerror="this.remove()"></div>
+                <div>
+                    <p class="entry-title">WristHOI: A Dual Wrist-mounted Dataset for Contact-aware Hand-Object Interactions</p>
+                    <p class="entry-meta">Submitted to WACV 2027, Datasets Track</p>
                 </div>
             </div>
 
-            <div class="group">
-                <div class="group-label">International<br>Journal</div>
+            <p class="subhead">International Journal</p>
+            <div class="pub">
+                <div class="pub-thumb" data-label="Sci. Rep. 2026"><img src="image/pub/skin-quality.png" alt="" loading="lazy" onerror="this.remove()"></div>
                 <div>
-                    <div class="entry placeholder">
-                        <p class="entry-title">논문 제목을 입력하세요</p>
-                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A, Co-author B</p>
-                        <p class="entry-meta">Journal Name, Vol. X, 2025 · <a href="#">paper</a><a href="#">doi</a></p>
-                    </div>
+                    <p class="entry-title">Structural Guidance Enhances Attention Networks for Multi-dimensional Facial Skin Quality Assessment</p>
+                    <p class="entry-sub">Xin Chu, Changho Kim, Seoung Jai Bai, Youngseok Song, <span class="me">JungHoon Sung</span>, Younggeun Choi</p>
+                    <p class="entry-meta">Scientific Reports, 2026</p>
                 </div>
             </div>
 
-            <div class="group">
-                <div class="group-label">Domestic</div>
+            <p class="subhead">International Conference</p>
+            <div class="pub">
+                <div class="pub-thumb" data-label="BMVC 2026"><img src="image/pub/smart.png" alt="" loading="lazy" onerror="this.remove()"></div>
                 <div>
-                    <div class="entry placeholder">
-                        <p class="entry-title">국내 논문 제목을 입력하세요</p>
-                        <p class="entry-sub"><span class="me">성정훈</span>, 공동저자</p>
-                        <p class="entry-meta">KCI · 학회/학술지명, 2024</p>
-                    </div>
+                    <p class="entry-title">SMART: MLLM-guided Temporal Alignment for Unifying Sign Language Recognition and Spotting</p>
+                    <p class="entry-sub">Eunjee Choi*, <span class="me">JungHoon Sung</span>*, Seongwhan Cho, Chu Xin, Younggeun Choi</p>
+                    <p class="entry-meta">BMVC 2026</p>
+                </div>
+            </div>
+            <div class="pub">
+                <div class="pub-thumb" data-label="CVPR 2025"><img src="image/pub/personabooth.png" alt="" loading="lazy" onerror="this.remove()"></div>
+                <div>
+                    <p class="entry-title">PersonaBooth: Personalized Text-to-Motion Generation</p>
+                    <p class="entry-sub">Boeun Kim, Hea In Jeong, <span class="me">JungHoon Sung</span>, Yihua Cheng, Jeongmin Lee, Ju Yong Chang, Sang-Il Choi, Younggeun Choi, Saim Shin, Jungho Kim, Hyung Jin Chang</p>
+                    <p class="entry-meta">CVPR 2025</p>
+                </div>
+            </div>
+            <div class="pub">
+                <div class="pub-thumb" data-label="TENCON 2018"><img src="image/pub/tencon2018.png" alt="" loading="lazy" onerror="this.remove()"></div>
+                <div>
+                    <p class="entry-title">Efficiency Optimization of Deep Workout Recognition with Accelerometer Sensor for a Mobile Environment</p>
+                    <p class="entry-sub">Jongkuk Lim, <span class="me">Jeonghoon Seong</span>, Changho Kim, Younggeun Choi</p>
+                    <p class="entry-meta">IEEE TENCON 2018</p>
+                </div>
+            </div>
+            <div class="pub">
+                <div class="pub-thumb" data-label="ICTC 2018"><img src="image/pub/ictc2018.png" alt="" loading="lazy" onerror="this.remove()"></div>
+                <div>
+                    <p class="entry-title">Design and Implementation of User Interface through Hand Movement Tracking and Gesture Recognition</p>
+                    <p class="entry-sub"><span class="me">Jeonghoon Seong</span>, Younggeun Choi</p>
+                    <p class="entry-meta">ICTC 2018</p>
                 </div>
             </div>
         </section>
@@ -436,57 +519,133 @@
 
         <section id="background">
             <h2>Education &amp; Experience</h2>
+
+            <p class="subhead">Experience</p>
             <div class="group">
-                <div class="group-label">20XX – Present</div>
+                <div class="group-label">2026 – Present</div>
                 <div class="entry">
                     <p class="entry-title">Postdoctoral Researcher</p>
-                    <p class="entry-sub">Dept. of Computer Engineering, Dankook University, Korea</p>
+                    <p class="entry-sub">Barrier-Free ICT Center, Dankook University, Korea</p>
                 </div>
             </div>
             <div class="group">
-                <div class="group-label">20XX</div>
-                <div class="entry">
-                    <p class="entry-title">Ph.D. in Computer Engineering</p>
-                    <p class="entry-sub">Dankook University, Korea</p>
-                </div>
-            </div>
-            <div class="group">
-                <div class="group-label">20XX · 6 months</div>
+                <div class="group-label">2024.08 – 2025.02</div>
                 <div class="entry">
                     <p class="entry-title">Visiting Researcher</p>
                     <p class="entry-sub">University of Birmingham, United Kingdom</p>
                 </div>
             </div>
             <div class="group">
-                <div class="group-label">20XX</div>
+                <div class="group-label">2018.03 – 2019.02</div>
+                <div class="entry">
+                    <p class="entry-title">Research Intern</p>
+                    <p class="entry-sub">InBody, Korea · Data analysis and machine learning applications</p>
+                </div>
+            </div>
+
+            <p class="subhead">Education</p>
+            <div class="group">
+                <div class="group-label">2018.09 – 2026.08</div>
+                <div class="entry">
+                    <p class="entry-title">Ph.D. in Computer Engineering</p>
+                    <p class="entry-sub">Dankook University, Korea · Advisor: Younggeun Choi</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">2015.03 – 2017.08</div>
+                <div class="entry">
+                    <p class="entry-title">M.S. in Computer Engineering</p>
+                    <p class="entry-sub">Dankook University, Korea · Advisor: Younggeun Choi</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">2015.08 – 2016.02</div>
                 <div class="entry">
                     <p class="entry-title">Exchange Student</p>
                     <p class="entry-sub">Eötvös Loránd University (ELTE), Hungary</p>
                 </div>
             </div>
+            <div class="group">
+                <div class="group-label">2013.03 – 2015.02</div>
+                <div class="entry">
+                    <p class="entry-title">B.S. in Applied Computer Engineering</p>
+                    <p class="entry-sub">Dankook University, Korea</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="teaching">
+            <h2>Teaching</h2>
+            <div class="group">
+                <div class="group-label">2026</div>
+                <div>
+                    <div class="entry">
+                        <p class="entry-title">Instructor · Fall</p>
+                        <p class="entry-sub">Fundamentals of Generative AI Programming · Programming for Data Science 2 · Deep Learning</p>
+                    </div>
+                    <div class="entry">
+                        <p class="entry-title">Instructor · Spring</p>
+                        <p class="entry-sub">Generative AI Fundamentals · Programming for Data Science</p>
+                    </div>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">2022</div>
+                <div>
+                    <div class="entry">
+                        <p class="entry-title">Instructor · Fall</p>
+                        <p class="entry-sub">Java Programming · Introduction to Robotics · Introduction to Wearable Devices</p>
+                    </div>
+                    <div class="entry">
+                        <p class="entry-title">Instructor · Spring</p>
+                        <p class="entry-sub">Data Mining</p>
+                    </div>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">2019 – 2020</div>
+                <div class="entry">
+                    <p class="entry-title">Instructor · Summer</p>
+                    <p class="entry-sub">Advanced Major Course: Python Machine Learning (2019, 2020)</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">2015 – 2016</div>
+                <div>
+                    <div class="entry">
+                        <p class="entry-title">Instructor · Summer</p>
+                        <p class="entry-sub">Advanced Major Course: Arduino Programming (2016) · Coding Education for Elementary School Students (2015, 2016)</p>
+                    </div>
+                    <div class="entry">
+                        <p class="entry-title">Teaching Assistant · Spring 2015</p>
+                        <p class="entry-sub">Laboratory courses</p>
+                    </div>
+                </div>
+            </div>
+            <p class="note" style="margin-top: 4px;">All courses at Dankook University.</p>
         </section>
 
         <section id="awards">
             <h2>Honours &amp; Awards</h2>
             <div class="group">
-                <div class="group-label">20XX</div>
+                <div class="group-label">2019.08</div>
                 <div class="entry">
-                    <p class="entry-title">IITP 원장상</p>
-                    <p class="entry-sub">정보통신기획평가원 (IITP)</p>
+                    <p class="entry-title">Idea Award (4th Place), ICT Global Makerthon</p>
+                    <p class="entry-sub">Institute for Information &amp; Communications Technology Planning &amp; Evaluation (IITP) · Project: Smart Fitness Center Platform</p>
                 </div>
             </div>
             <div class="group">
-                <div class="group-label">20XX</div>
+                <div class="group-label">2014.12</div>
                 <div class="entry">
-                    <p class="entry-title">임베디드소프트웨어 경진대회 대상</p>
-                    <p class="entry-sub">웨어러블디바이스 부문</p>
+                    <p class="entry-title">Grand Prize (1st Place), Comprehensive Design Competition</p>
+                    <p class="entry-sub">Dankook University · Project: Multi-functional Helmet for Motorcycles</p>
                 </div>
             </div>
             <div class="group">
-                <div class="group-label">20XX</div>
+                <div class="group-label">2014.12</div>
                 <div class="entry">
-                    <p class="entry-title">종합설계 대상</p>
-                    <p class="entry-sub">단국대학교</p>
+                    <p class="entry-title">Excellence Award (1st Place, Wearable Device Category), Embedded Software Competition</p>
+                    <p class="entry-sub">Embedded Software System Industry Association / Korea Evaluation Institute of Industrial Technology · Project: Smart Helmet with an Integrated Motorcycle Safety System</p>
                 </div>
             </div>
         </section>
