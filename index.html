@@ -290,7 +290,55 @@
             height: 100%;
             object-fit: contain;
             background: #fff;
+            cursor: zoom-in;
+            transition: opacity 0.15s ease;
         }
+
+        .pub-thumb img:hover { opacity: 0.85; }
+
+        .pub-thumb img:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        /* 그림 크게 보기 */
+        .viewer {
+            width: 100vw;
+            height: 100vh;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 24px;
+            border: 0;
+            background: rgba(10, 12, 15, 0.88);
+            cursor: zoom-out;
+        }
+
+        .viewer[open] { display: grid; place-items: center; }
+
+        .viewer::backdrop { background: transparent; }
+
+        .viewer img {
+            max-width: min(1400px, 100%);
+            max-height: calc(100vh - 48px);
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .viewer-close {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .viewer-close:hover { background: rgba(255, 255, 255, 0.28); }
 
         footer {
             color: var(--faint);
@@ -343,7 +391,6 @@
         <ul class="contact">
             <li><a href="mailto:jason.sjh7@gmail.com">Email</a><span class="hint">jason.sjh7 (at) gmail.com</span></li>
             <li><a href="cv.html">CV</a><span class="hint">print ↗</span></li>
-            <li><a href="https://github.com/jason77-sjh">GitHub</a><span class="hint">jason77-sjh</span></li>
         </ul>
 
         <nav class="toc" aria-label="On this page">
@@ -590,6 +637,11 @@
     </main>
 </div>
 
+<dialog class="viewer" aria-label="Figure">
+    <button class="viewer-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+</dialog>
+
 <script>
     // 스크롤 위치에 맞춰 왼쪽 목차의 현재 항목을 표시합니다.
     (function () {
@@ -607,6 +659,33 @@
 
         window.addEventListener('scroll', update, { passive: true });
         update();
+    })();
+
+    // 논문 그림을 누르면 크게 보여 줍니다. 바깥을 누르거나 Esc 를 누르면 닫힙니다.
+    (function () {
+        var viewer = document.querySelector('.viewer');
+        var big = viewer.querySelector('img');
+
+        function open(img) {
+            var title = img.closest('.pub').querySelector('.entry-title');
+            big.src = img.currentSrc || img.src;
+            big.alt = title ? title.textContent : '';
+            viewer.showModal();
+        }
+
+        document.querySelectorAll('.pub-thumb img').forEach(function (img) {
+            var title = img.closest('.pub').querySelector('.entry-title');
+            img.tabIndex = 0;
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', 'Enlarge figure' + (title ? ': ' + title.textContent : ''));
+            img.addEventListener('click', function () { open(img); });
+            img.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+            });
+        });
+
+        viewer.addEventListener('click', function () { viewer.close(); });
+        viewer.addEventListener('close', function () { big.removeAttribute('src'); });
     })();
 </script>
 </body>
