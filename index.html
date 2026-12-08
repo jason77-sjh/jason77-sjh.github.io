@@ -3,284 +3,527 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sung Jung-hoon</title>
+    <title>Jung Hoon Sung</title>
+    <meta name="description" content="Jung Hoon Sung (성정훈) — Ph.D. student at Dankook University working on sign language translation and motion generation.">
     <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+
+    <!-- Fonts: Pretendard (본문), Noto Serif KR (제목), IBM Plex Mono (작은 라벨) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
     <style>
+        :root {
+            --bg: #ffffff;
+            --text: #16181b;
+            --muted: #5c636b;
+            --faint: #8a9098;
+            --line: #e6e8eb;
+            --accent: #1f4e8c;
+            --accent-soft: #eef3fa;
+            --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            --serif: 'Noto Serif KR', Georgia, serif;
+            --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121417;
+                --text: #e8eaed;
+                --muted: #a4abb3;
+                --faint: #7b838c;
+                --line: #2a2e33;
+                --accent: #8ab4f0;
+                --accent-soft: #1b2430;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            max-width: 900px;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 15.5px;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 72px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 28px 20px 40px;
-            background-color: #fcfcfc;
+            padding: 64px 32px 96px;
         }
 
-        h1, h2, h3 {
-            color: #1a1a1a;
+        /* ---------- Left sidebar (fixed profile) ---------- */
+        .sidebar {
+            position: sticky;
+            top: 48px;
+            align-self: start;
         }
 
-        .top-nav {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-        }
-
-        .top-nav a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 38px;
-            padding: 0 14px;
-            border: 1px solid #d7e3f3;
-            border-radius: 6px;
-            color: #0056b3;
-            background-color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.95rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-        }
-
-        .top-nav a:hover {
-            background-color: #0056b3;
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .profile-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 30px;
-            margin-bottom: 40px;
-        }
-
-        .profile-info {
-            flex: 1;
-            padding-right: 30px;
-        }
-
-        .profile-info h1 {
-            margin: 0 0 10px 0;
-            font-size: 2.5rem;
-        }
-
-        .profile-info p {
-            margin: 5px 0;
-            font-size: 1.1rem;
-            color: #555;
-        }
-
-        .profile-info a {
-            color: #0056b3;
-            text-decoration: none;
-        }
-
-        .profile-info a:hover {
-            text-decoration: underline;
-        }
-
-        .profile-image-container {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            overflow: hidden;
-            background-color: #e0e0e0;
-            border: 4px solid #fff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            flex-shrink: 0;
-        }
-
-        .profile-image-container img {
-            width: 100%;
-            height: 100%;
+        .photo {
+            display: block;
+            width: 170px;
+            aspect-ratio: 273 / 298;
             object-fit: cover;
-        }
-
-        section {
-            margin-bottom: 50px;
-        }
-
-        section h2 {
-            font-size: 1.8rem;
-            border-left: 5px solid #0056b3;
-            padding-left: 15px;
+            border-radius: 10px;
             margin-bottom: 20px;
         }
 
-        ul {
-            list-style-type: none;
+        .sidebar h1 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.75rem;
+            line-height: 1.25;
+            margin: 0;
+        }
+
+        .name-ko {
+            font-family: var(--serif);
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin: 4px 0 18px;
+        }
+
+        .role { margin: 0; font-weight: 600; font-size: 0.92rem; }
+        .affil { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+        .contact {
+            list-style: none;
             padding: 0;
+            margin: 22px 0 0;
+            border-top: 1px solid var(--line);
         }
 
-        ul li {
-            margin-bottom: 10px;
-            position: relative;
-            padding-left: 20px;
+        .contact li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.9rem;
         }
 
-        ul li::before {
-            content: "•";
-            color: #0056b3;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
+        .contact .hint {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--faint);
+            white-space: nowrap;
         }
 
-        .project-grid {
+        .toc {
+            margin-top: 26px;
+            border-left: 1px solid var(--line);
+        }
+
+        .toc a {
+            display: block;
+            padding: 3px 0 3px 14px;
+            margin-left: -1px;
+            border-left: 2px solid transparent;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .toc a:hover { color: var(--text); text-decoration: none; }
+
+        .toc a.active {
+            color: var(--text);
+            font-weight: 600;
+            border-left-color: var(--accent);
+        }
+
+        /* ---------- Main content ---------- */
+        main section {
+            padding-top: 8px;
+            margin-bottom: 64px;
+            scroll-margin-top: 40px;
+        }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--faint);
+            margin: 0 0 14px;
+        }
+
+        main h2 {
+            font-family: var(--serif);
+            font-weight: 600;
+            font-size: 1.55rem;
+            line-height: 1.3;
+            margin: 0 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .lead {
+            font-family: var(--serif);
+            font-size: 1.22rem;
+            line-height: 1.65;
+            margin: 0 0 16px;
+        }
+
+        .about p { color: var(--muted); margin: 0 0 12px; }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            padding: 0;
+            margin: 18px 0 0;
+        }
+
+        .tags li {
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* Group rows: label on the left, entries on the right */
+        .group {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: 120px minmax(0, 1fr);
+            gap: 24px;
+            padding: 6px 0 22px;
         }
 
-        .project-card {
-            background-color: #fff;
-            border: 1px solid #eaeaea;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        .group + .group { border-top: 1px solid var(--line); padding-top: 22px; }
+
+        .group-label {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--faint);
+            padding-top: 3px;
         }
 
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        .entry { margin-bottom: 20px; }
+        .entry:last-child { margin-bottom: 0; }
+
+        .entry-title { font-weight: 600; margin: 0; line-height: 1.5; }
+        .entry-sub { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+        .entry-sub .me { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+        .entry-meta {
+            margin: 4px 0 0;
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--faint);
         }
 
-        .project-card h3 {
-            margin-top: 0;
-            font-size: 1.2rem;
-            color: #0056b3;
-        }
+        .entry-meta a { margin-right: 10px; }
 
-        .project-card p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 0;
-        }
-
-        .primary-link {
+        .status {
             display: inline-block;
-            padding: 10px 20px;
-            background-color: #0056b3;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background-color 0.2s;
+            padding: 0 8px;
+            margin-right: 8px;
+            border-radius: 4px;
+            font-family: var(--sans);
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: var(--accent-soft);
+            color: var(--accent);
         }
 
-        .primary-link:hover {
-            background-color: #003f82;
+        /* 아직 내용을 채우지 않은 항목은 흐리게 표시됩니다 */
+        .placeholder { opacity: 0.5; }
+
+        .skills dd { margin: 0; }
+
+        footer {
+            color: var(--faint);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--line);
+            padding-top: 20px;
         }
 
-        @media (max-width: 600px) {
-            body {
-                padding-top: 20px;
+        /* ---------- Mobile ---------- */
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 32px 20px 64px;
             }
 
-            .top-nav {
-                justify-content: center;
+            .sidebar { position: static; }
+
+            .sidebar-top {
+                display: flex;
+                gap: 20px;
+                align-items: center;
             }
 
-            .top-nav a {
-                flex: 1 1 42%;
-            }
+            .photo { width: 112px; margin-bottom: 0; }
 
-            .profile-header {
-                flex-direction: column-reverse;
-                text-align: center;
-            }
+            .toc { display: none; }
 
-            .profile-info {
-                padding-right: 0;
-                margin-top: 20px;
-            }
-
-            ul li::before {
-                left: 5px;
-            }
-
-            ul li {
-                padding-left: 25px;
-                text-align: left;
-            }
+            .group { grid-template-columns: 1fr; gap: 8px; }
         }
     </style>
 </head>
 <body>
+<div class="layout">
 
-    <nav class="top-nav" aria-label="Main navigation">
-        <a href="publication.html">Publication</a>
-        <a href="cv.html">CV</a>
-        <a href="patent.html">Patent</a>
-    </nav>
-
-    <header class="profile-header">
-        <div class="profile-info">
-            <h1>Jung Hoon Sung</h1>
-            <p><strong>단국대학교 컴퓨터공학</strong></p>
-            <p>수어 번역(SLT) 및 모션 생성 등 딥러닝 기술을 활용한 컴퓨터 인터랙션 시스템을 연구하고 있습니다.</p>
-            <p><a href="mailto:jason_dku77@dankook.ac.kr">jason_dku77@dankook.ac.kr</a></p>
+    <!-- ===================== 왼쪽 고정 프로필 ===================== -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <img class="photo" src="birming.png" alt="성정훈 프로필 사진">
+            <div>
+                <h1>Jung Hoon Sung</h1>
+                <p class="name-ko">성정훈</p>
+                <p class="role">Ph.D. Student</p>
+                <p class="affil">Dept. of Computer Engineering<br>Dankook University</p>
+            </div>
         </div>
-        <div class="profile-image-container">
-            <img src="birming.png" alt="성정훈 프로필 사진">
-        </div>
-    </header>
 
-    <section id="education">
-        <h2>Education</h2>
-        <ul>
-            <li><strong>단국대학교</strong> 컴퓨터공학과 박사 (Ph.D.)</li>
-            <li><strong>영국 버밍엄 대학교 (University of Birmingham)</strong> 파견 연구 (6개월)</li>
-            <li><strong>헝가리 외트뵈시 로란드 대학교 (ELTE)</strong> 교환학생</li>
+        <ul class="contact">
+            <li><a href="mailto:jason_dku77@dankook.ac.kr">Email</a><span class="hint">jason_dku77 (at) dankook.ac.kr</span></li>
+            <li><a href="cv.html">CV</a><span class="hint">print ↗</span></li>
+            <li><a href="https://github.com/jason77-sjh">GitHub</a><span class="hint">jason77-sjh</span></li>
         </ul>
-    </section>
 
-    <section id="awards">
-        <h2>Awards & Honors</h2>
-        <ul>
-            <li><strong>종합설계 대상</strong></li>
-            <li><strong>임베디드소프트웨어 경진대회 웨어러블디바이스 부분 대상</strong></li>
-            <li><strong>IITP 원장상</strong></li>
-        </ul>
-    </section>
+        <nav class="toc" aria-label="On this page">
+            <a href="#about">About</a>
+            <a href="#publications">Publications</a>
+            <a href="#patents">Patents</a>
+            <a href="#research">Research</a>
+            <a href="#background">Education</a>
+            <a href="#awards">Awards</a>
+            <a href="#skills">Skills</a>
+        </nav>
+    </aside>
 
-    <section id="projects">
-        <h2>Projects & Research</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <h3>Context-aware Gloss-wise Autoregressive Diffusion</h3>
-                <p>연속적인 수어 모션 생성을 위한 확산 모델 기반 방법론 연구 및 개발.</p>
-            </div>
-            <div class="project-card">
-                <h3>WristHOI Dataset</h3>
-                <p>Dual Wrist-mounted 형태의 접촉 인지 Hand-Object Interaction 데이터셋 구축 및 분석.</p>
-            </div>
-            <div class="project-card">
-                <h3>새로운 프로젝트 이름</h3>
-                <p>여기에 진행했던 프로젝트의 간략한 설명, 사용한 기술 스택(PyTorch, Blender 등), 주요 성과를 적어주세요.</p>
-            </div>
-        </div>
-    </section>
+    <!-- ===================== 오른쪽 본문 ===================== -->
+    <main>
 
-    <section id="games">
-        <h2>Games</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <h3>나의 첫 HTML 게임</h3>
-                <p>웹 브라우저에서 바로 즐길 수 있도록 직접 구현한 게임입니다. 아래 버튼을 눌러 바로 플레이해 보세요!</p>
-                <br>
-                <a class="primary-link" href="game.html" target="_blank">게임 플레이 하기 🎮</a>
-            </div>
-        </div>
-    </section>
+        <section id="about" class="about">
+            <p class="eyebrow">About</p>
+            <p class="lead">수어 번역(SLT)과 모션 생성 등 딥러닝 기술을 활용해 사람과 컴퓨터가 더 자연스럽게 소통하는 시스템을 연구하고 있습니다.</p>
+            <p>단국대학교 컴퓨터공학과 박사과정에 재학 중이며, 영국 University of Birmingham에서 6개월간 방문 연구원으로 연구했습니다.</p>
+            <ul class="tags">
+                <li>Sign Language Translation</li>
+                <li>Motion Generation</li>
+                <li>Diffusion Models</li>
+                <li>Hand-Object Interaction</li>
+                <li>Human-Computer Interaction</li>
+            </ul>
+        </section>
 
+        <!--
+            ▼ 논문 추가 방법 ▼
+            <div class="entry"> ... </div> 블록을 복사해서 붙여넣고 내용을 바꾸세요.
+            - 본인 이름은 <span class="me">J. H. Sung</span> 으로 감싸면 강조됩니다.
+            - 내용을 채운 뒤에는 class="entry placeholder" 에서 " placeholder" 를 지우세요.
+        -->
+        <section id="publications">
+            <h2>Publications</h2>
+
+            <div class="group">
+                <div class="group-label">International<br>Conference</div>
+                <div>
+                    <div class="entry placeholder">
+                        <p class="entry-title">Context-aware Gloss-wise Autoregressive Diffusion for Continuous Sign Language Motion Generation</p>
+                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A</p>
+                        <p class="entry-meta">Conference 2025 · <a href="#">paper</a><a href="#">project</a></p>
+                    </div>
+                    <div class="entry placeholder">
+                        <p class="entry-title">WristHOI: A Dual Wrist-mounted Contact-aware Hand-Object Interaction Dataset</p>
+                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A</p>
+                        <p class="entry-meta">Conference 2025 · <a href="#">paper</a><a href="#">dataset</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-label">International<br>Journal</div>
+                <div>
+                    <div class="entry placeholder">
+                        <p class="entry-title">논문 제목을 입력하세요</p>
+                        <p class="entry-sub"><span class="me">J. H. Sung</span>, Co-author A, Co-author B</p>
+                        <p class="entry-meta">Journal Name, Vol. X, 2025 · <a href="#">paper</a><a href="#">doi</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-label">Domestic</div>
+                <div>
+                    <div class="entry placeholder">
+                        <p class="entry-title">국내 논문 제목을 입력하세요</p>
+                        <p class="entry-sub"><span class="me">성정훈</span>, 공동저자</p>
+                        <p class="entry-meta">KCI · 학회/학술지명, 2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+            ▼ 특허 추가 방법 ▼
+            상태 표시: 등록은 <span class="status">등록</span>, 출원은 <span class="status">출원</span>
+        -->
+        <section id="patents">
+            <h2>Patents</h2>
+
+            <div class="group">
+                <div class="group-label">Registered</div>
+                <div>
+                    <div class="entry placeholder">
+                        <p class="entry-title"><span class="status">등록</span>특허 명칭을 입력하세요</p>
+                        <p class="entry-sub">성정훈, 공동발명자</p>
+                        <p class="entry-meta">KR 10-XXXXXXX · 20XX.XX.XX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group">
+                <div class="group-label">Filed</div>
+                <div>
+                    <div class="entry placeholder">
+                        <p class="entry-title"><span class="status">출원</span>특허 명칭을 입력하세요</p>
+                        <p class="entry-sub">성정훈, 공동발명자</p>
+                        <p class="entry-meta">KR 10-20XX-XXXXXXX · 20XX.XX.XX</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="research">
+            <h2>Research &amp; Projects</h2>
+            <div class="group">
+                <div class="group-label">Ongoing</div>
+                <div>
+                    <div class="entry">
+                        <p class="entry-title">Context-aware Gloss-wise Autoregressive Diffusion</p>
+                        <p class="entry-sub">연속적인 수어 모션 생성을 위한 확산 모델 기반 방법론 연구 및 개발</p>
+                    </div>
+                    <div class="entry">
+                        <p class="entry-title">WristHOI Dataset</p>
+                        <p class="entry-sub">Dual Wrist-mounted 형태의 접촉 인지 Hand-Object Interaction 데이터셋 구축 및 분석</p>
+                    </div>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">Side project</div>
+                <div>
+                    <div class="entry">
+                        <p class="entry-title">HTML 브라우저 게임</p>
+                        <p class="entry-sub">웹 브라우저에서 바로 즐길 수 있도록 직접 구현한 게임</p>
+                        <p class="entry-meta"><a href="game.html" target="_blank" rel="noopener">play ↗</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="background">
+            <h2>Education</h2>
+            <div class="group">
+                <div class="group-label">20XX – Present</div>
+                <div class="entry">
+                    <p class="entry-title">Ph.D. in Computer Engineering</p>
+                    <p class="entry-sub">Dankook University, Korea</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">20XX · 6 months</div>
+                <div class="entry">
+                    <p class="entry-title">Visiting Researcher</p>
+                    <p class="entry-sub">University of Birmingham, United Kingdom</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">20XX</div>
+                <div class="entry">
+                    <p class="entry-title">Exchange Student</p>
+                    <p class="entry-sub">Eötvös Loránd University (ELTE), Hungary</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="awards">
+            <h2>Honours &amp; Awards</h2>
+            <div class="group">
+                <div class="group-label">20XX</div>
+                <div class="entry">
+                    <p class="entry-title">IITP 원장상</p>
+                    <p class="entry-sub">정보통신기획평가원 (IITP)</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">20XX</div>
+                <div class="entry">
+                    <p class="entry-title">임베디드소프트웨어 경진대회 대상</p>
+                    <p class="entry-sub">웨어러블디바이스 부문</p>
+                </div>
+            </div>
+            <div class="group">
+                <div class="group-label">20XX</div>
+                <div class="entry">
+                    <p class="entry-title">종합설계 대상</p>
+                    <p class="entry-sub">단국대학교</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <dl class="skills">
+                <div class="group">
+                    <dt class="group-label">Programming</dt>
+                    <dd>Python · C / C++ · HTML / JavaScript</dd>
+                </div>
+                <div class="group">
+                    <dt class="group-label">Tools</dt>
+                    <dd>PyTorch · Blender · Git</dd>
+                </div>
+                <div class="group">
+                    <dt class="group-label">Languages</dt>
+                    <dd>Korean (Native) · English</dd>
+                </div>
+            </dl>
+        </section>
+
+        <footer>© Jung Hoon Sung</footer>
+    </main>
+</div>
+
+<script>
+    // 스크롤 위치에 맞춰 왼쪽 목차의 현재 항목을 표시합니다.
+    (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+        function update() {
+            var current = 0;
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i] && sections[i].getBoundingClientRect().top <= 120) current = i;
+            }
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+            links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+        }
+
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    })();
+</script>
 </body>
 </html>
